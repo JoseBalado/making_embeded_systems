@@ -1,0 +1,33 @@
+# 1. Compiled object & dependency files
+*.o
+*.obj
+*.d
+
+# 2. Compiled executables & firmware binaries
+*.out
+*.elf
+*.bin
+*.hex
+*.map
+main
+
+# 3. Build output directories
+build/
+bin/
+out/
+
+# 4. Linux executables without file extensions (see note below)
+# If your VS Code task outputs binaries with no extension next to main.c:
+making_embedded_systems/**/main
+modern_c_exercises/**/main
+
+# 5. Debug & temporary files
+*.dSYM/
+*.gdb_history
+core
+
+# 6. VS Code personal/cache files (keep tasks.json & launch.json!)
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/c_cpp_properties.json
