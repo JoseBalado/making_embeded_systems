@@ -1,9 +1,9 @@
 #ifndef LOGGER_H
 #define LOGGER_H
 
-// 1. Missing type: Custom boolean (or you could use #include <stdbool.h> and 'bool')
+// 1. Missing type: Custom boolean (or you could use #include <stdbool.h> and
+// 'bool')
 typedef enum { FALSE = 0, TRUE = 1 } tBool;
-
 
 // 2. Missing enum: Defines the severity levels for logs
 enum eLogLevel {
@@ -17,7 +17,8 @@ enum eLogLevel {
 // 3. Missing macro: Defines the array size (how many subsystems exist)
 #define NUM_LOG_SUBSYSTEMS 4
 
-// 4. The Struct Blueprint (using a struct tag to match your original second line)
+// 4. The Struct Blueprint (using a struct tag to match your original second
+// line)
 struct sLogStruct {
   tBool logOn;
   enum eLogLevel outputLevel[NUM_LOG_SUBSYSTEMS];
