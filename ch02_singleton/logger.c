@@ -1,8 +1,10 @@
 #include "logger.h"
 #include <stddef.h> // For NULL
 
-// In C, you achieve the exact same Singleton pattern by declaring a static struct inside the .c file
-// (so no other file can instantiate or see it directly), and exposing a GetInstance() function in the .h file that initializes it once and returns &gLogData.
+// In C, you achieve the exact same Singleton pattern by declaring a static
+// struct inside the .c file (so no other file can instantiate or see it
+// directly), and exposing a GetInstance() function in the .h file that
+// initializes it once and returns &gLogData.
 
 // Inside logger.c: static struct sLogStruct gLogData; (private)
 // Inside logger.h: struct sLogStruct* Logger_GetInstance(void); (public)
