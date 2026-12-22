@@ -16,10 +16,12 @@ build/
 bin/
 out/
 
-# 4. Linux executables without file extensions (see note below)
-# If your VS Code task outputs binaries with no extension next to main.c:
-making_embedded_systems/**/main
-modern_c_exercises/**/main
+# 4. Linux executables without file extensions
+# Ignore everything in subfolders that has no file extension...
+*/*
+# ...except subdirectories and source/doc files!
+!*/*/
+!*/*.*
 
 # 5. Debug & temporary files
 *.dSYM/
