@@ -1,4 +1,3 @@
-# making_embeded_systems
 # Embedded Systems & Systems C Architecture
 
 A collection of C23 implementations exploring embedded design patterns, memory ownership models, and decoupling trade-offs. 
