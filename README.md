@@ -17,7 +17,7 @@ Before porting peripherals to bare-metal microcontrollers, this repository uses 
 | Directory | Pattern | Key Implementation Details |
 | :--- | :--- | :--- |
 | `ch02_logger` | Static Encapsulated Module | Hides state inside `logger.c` via `static struct sLogStruct gLogData`, preventing external direct mutation while guaranteeing zero heap usage. |
-| `ch02_logger_dynamic` | Dynamic Instance Allocation | Allocates `sLogStruct` on the heap (`LogInit` / `Log_Destroy`) with defensive `NULL` checks and ASan leak verification. |
+| `ch02_logger_dynamic` | Opaque Pointer & Dynamic Allocation | Forward-declares `struct sLogStruct` in `logger.h` (hiding internal layout from callers) and allocates instances on the heap (`Log_Create` / `Log_Destroy`) with ASan leak verification. |
 | `ch02_singleton` | Lazy Static Singleton | Combines static storage (`gLogData` + `isInitialized` guard) with a `Logger_GetInstance()` pointer API—avoiding dynamic allocation while sharing state across modules. |
 | `c_basics_vtable_polymorphism` | Vtable Runtime Polymorphism | Separates shared `const` function pointer tables (`DOG_VTABLE`, `CAT_VTABLE`) from instance state (`struct Animal`) to avoid duplicating method pointers per object. |
 
@@ -40,7 +40,7 @@ gcc-14 -std=c23 -Wall -Wextra -Wpedantic -fsanitize=address,undefined -g ch02_lo
 
 * [x] Static, dynamic, and singleton module patterns (`ch02_*`)
 * [x] Vtable memory layout and runtime polymorphism (`c_basics_vtable_polymorphism`)
-* [ ] Opaque pointer (`PImpl`-style) encapsulation in C
+* [x] Opaque pointer (`PImpl`-style) encapsulation in C
 * [ ] Lock-free / ISR-safe ring buffers and state machines
 * [ ] Bare-metal microcontroller port (GPIO, UART, and timer drivers)
 
